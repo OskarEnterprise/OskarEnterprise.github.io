@@ -1,0 +1,6 @@
+{
+  "user": "The Enterprise",
+  "salt": "the-enterprise-hub:v1",
+  "iterations": 600000,
+  "hash": "3fa141b725176054bb7db5bd3736faf2489b3b396081161f8cc7354d9e364d6d"
+}

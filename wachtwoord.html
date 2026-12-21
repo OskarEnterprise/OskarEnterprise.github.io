@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+  <title>Nieuw wachtwoord · Enterprise HUB</title>
+  <link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="hub.css">
+</head>
+<body>
+  <main style="max-width:640px">
+    <h1>Nieuw HUB-wachtwoord</h1>
+    <p>Typ een nieuwe gebruikersnaam en wachtwoord. Deze pagina berekent een hash (in je browser, er wordt niets verstuurd). Vervang daarna de inhoud van <code>hub-config.json</code> door het resultaat. Alle apps op deze site gebruiken die login meteen; iedereen moet opnieuw aanmelden.</p>
+    <form id="f" style="display:flex;flex-direction:column;gap:.9rem">
+      <label>Gebruikersnaam<input name="user" value="The Enterprise" required></label>
+      <label>Nieuw wachtwoord<input name="pw" type="password" minlength="10" required autocomplete="new-password"></label>
+      <button>Maak hub-config.json</button>
+    </form>
+    <pre id="out" style="white-space:pre-wrap;background:#fff;border:2px solid #000;border-radius:12px;padding:1rem;margin-top:1rem" hidden></pre>
+  </main>
+  <script type="module">
+    import { pbkdf2 } from './hub-auth.js';
+    document.getElementById('f').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const f = e.target; const salt = 'the-enterprise-hub:' + crypto.randomUUID(); const iterations = 600000;
+      f.querySelector('button').textContent = 'Berekenen…';
+      const hash = await pbkdf2(f.pw.value, salt, iterations);
+      const out = document.getElementById('out');
+      out.textContent = JSON.stringify({ user: f.user.value.trim(), salt, iterations, hash }, null, 2);
+      out.hidden = false; f.querySelector('button').textContent = 'Maak hub-config.json';
+    });
+  </script>
+</body>
+</html>

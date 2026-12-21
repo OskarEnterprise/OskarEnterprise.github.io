@@ -1,0 +1,11 @@
+[
+  {
+    "naam": "Blikopener planner",
+    "beschrijving": "Aanvragen voor workshops en samenwerkingen inlezen uit e-mails, registreren in het Blikopener-Excel en inplannen in de Teams-agenda.",
+    "url": "/Blikopener-planner/",
+    "kleur": "#77C4CD",
+    "icoon": "BP",
+    "status": "Live",
+    "tags": ["Blikopener", "Leads", "Planning"]
+  }
+]

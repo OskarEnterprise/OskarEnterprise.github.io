@@ -14,15 +14,14 @@ input { font: inherit; width: 100%; padding: .6rem .8rem; border: 1.5px solid va
 input:focus { outline: 3px solid var(--yellow); border-color: var(--black); }
 label { display: flex; flex-direction: column; gap: .3rem; font-size: .82rem; font-weight: 600; color: var(--petrol); }
 
-/* header + repeating yellow wave */
+/* header + thick straight yellow line */
 .top { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 1rem 2rem 1.8rem; background: var(--turquoise); }
 .brand { display: flex; align-items: center; gap: .8rem; text-decoration: none; color: var(--black); line-height: 1.05; font-size: 1.05rem; }
 .brand img { width: 56px; height: 56px; }
 .brand b { font-weight: 800; font-size: 1.5rem; }
 .who { display: flex; gap: .6rem; align-items: center; }
 .badge { background: var(--paper); padding: .3rem .8rem; border-radius: 999px; font-size: .8rem; font-weight: 600; }
-.wave, .hub-gate { --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='20' viewBox='0 0 48 20'%3E%3Cpath d='M-24 10 Q-12 20 0 10 Q12 0 24 10 T48 10 T72 10' fill='none' stroke='%23FFF200' stroke-width='5'/%3E%3C/svg%3E"); }
-.wave { position: absolute; left: 0; right: 0; bottom: -10px; height: 20px; background: var(--wave) repeat-x left center / 48px 20px; }
+.wave { position: absolute; left: 0; right: 0; bottom: 0; height: 12px; background: var(--yellow, #FFF200); pointer-events: none; }
 
 main { width: 100%; max-width: 1200px; margin: 0 auto; padding: 2.4rem 2rem 3rem; flex: 1; }
 .hero { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; flex-wrap: wrap; margin-bottom: 2rem; }
@@ -52,7 +51,7 @@ a.card:hover, a.card:focus-visible { transform: translate(-3px, -3px); box-shado
 footer { text-align: center; padding: 1.5rem; font-size: .8rem; color: #3b5b60; }
 
 /* login */
-.hub-gate { min-height: 100vh; display: grid; place-items: center; padding: 2rem 1rem; background: var(--turquoise) var(--wave) repeat-x left 70% / 48px 20px; }
+.hub-gate { min-height: 100vh; display: grid; place-items: center; padding: 2rem 1rem; background: var(--turquoise); border-bottom: 12px solid var(--yellow, #FFF200); box-sizing: border-box; }
 .hub-login { width: min(400px, 100%); background: #fff; border: 2px solid var(--black); border-radius: 20px; padding: 2rem; display: flex; flex-direction: column; gap: .9rem; box-shadow: 8px 8px 0 var(--black); }
 .hub-login-logo { width: 84px; height: 84px; }
 .hub-login h1 { margin: 0; font-size: 1.6rem; font-weight: 800; }

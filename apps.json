@@ -6,6 +6,23 @@
     "kleur": "#77C4CD",
     "icoon": "BP",
     "status": "Live",
-    "tags": ["Blikopener", "Leads", "Planning"]
+    "tags": [
+      "Blikopener",
+      "Leads",
+      "Planning"
+    ]
+  },
+  {
+    "naam": "Kringspel",
+    "beschrijving": "Speel in teams een schoenenatelier circulair: vijf rondes investeren, tegenslag opvangen en kringen sluiten.",
+    "url": "/kringspel/",
+    "kleur": "#F395C7",
+    "icoon": "KS",
+    "status": "In ontwikkeling",
+    "tags": [
+      "Circulair",
+      "Spel",
+      "Workshop"
+    ]
   }
 ]
